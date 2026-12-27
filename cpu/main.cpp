@@ -107,12 +107,39 @@ void line(int ax, int ay, int bx, int by, TGAColor color, TGAImage &framebuffer)
     }
 }
 
+void triange(int ax,int ay, int bx, int by, int cx, int cy, TGAColor color, TGAImage &framebuffer){
+        line(ax,ay,bx,by,color,framebuffer);
+        line(bx,by,cx,cy,color,framebuffer);
+        line(cx,cy,ax,ay,color,framebuffer);
+}
+
 int main(int argc, char** argv) {
-    constexpr int width  = 64;
-    constexpr int height = 64;
+    constexpr int width  = 800;
+    constexpr int height = 800;
     TGAImage framebuffer(width, height, TGAImage::RGB);
 
-    
+    Model model("C:/Users/ayush_qz2h416/Desktop/hackatime/mip/cpu/obj/diablo3_pose/diablo3_pose.obj");
+
+    for (int i=0; i<model.nfaces(); i++){
+        vec3 face = model.face(i);
+
+        vec3 v1 = model.vert(face.x);
+        vec3 v2 = model.vert(face.y);
+        vec3 v3 = model.vert(face.z);
+
+        auto project = [&](vec3 v){
+            int x = (1.0+v.x)*width/2;
+            int y = ((v.y+1.0))*height/2;
+            return std::pair<int, int>(x, y);
+        };
+
+        auto [x1,y1] = project(v1);
+        auto [x2,y2] = project(v2);
+        auto [x3,y3] = project(v3);
+
+        triange(x1,y1,x2,y2,x3,y3,red,framebuffer);
+
+    }
 
     framebuffer.write_tga_file("framebuffer.tga");
     return 0;
