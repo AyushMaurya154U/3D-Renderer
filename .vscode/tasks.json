@@ -1,0 +1,38 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Vulkan Project",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "-I",
+                "C:/msys64/ucrt64/include",
+                "-I",
+                "C:/VulkanSDK/1.4.363.1/Include",
+                "-L",
+                "C:/msys64/ucrt64/lib",
+                "-L",
+                "C:/VulkanSDK/1.4.363.1/Lib",
+                "-lglfw3",
+                "-lvulkan-1"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
