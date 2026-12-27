@@ -107,10 +107,15 @@ void line(int ax, int ay, int bx, int by, TGAColor color, TGAImage &framebuffer)
     }
 }
 
+void triange(int ax,int ay, int bx, int by, int cx, int cy, TGAColor color, TGAImage &framebuffer){
+        line(ax,ay,bx,by,color,framebuffer);
+        line(bx,by,cx,cy,color,framebuffer);
+        line(cx,cy,ax,ay,color,framebuffer);
+}
+
 int main(int argc, char** argv) {
     constexpr int width  = 800;
     constexpr int height = 800;
-    constexpr int c = 3;
     TGAImage framebuffer(width, height, TGAImage::RGB);
 
     Model model("C:/Users/ayush_qz2h416/Desktop/hackatime/mip/cpu/obj/diablo3_pose/diablo3_pose.obj");
@@ -132,9 +137,7 @@ int main(int argc, char** argv) {
         auto [x2,y2] = project(v2);
         auto [x3,y3] = project(v3);
 
-        line(x1,y1,x2,y2,red,framebuffer);
-        line(x2,y2,x3,y3,red,framebuffer);
-        line(x3,y3,x1,y1,red,framebuffer);
+        triange(x1,y1,x2,y2,x3,y3,red,framebuffer);
 
     }
 
